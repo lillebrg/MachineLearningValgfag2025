@@ -89,21 +89,19 @@ namespace NLU
             var entities = new Dictionary<string, string>();
 
             input = input.ToLower();
-            // Breed
-            var breedMatch = Regex.Match(input, @"(?:breed\\s+is|is\\s+a|is\\s+an)\\s+([A-Za-zæøå\\s]+)", RegexOptions.IgnoreCase);
-            if (breedMatch.Success)
-                entities["Breed"] = breedMatch.Groups[1].Value;
-            else
-                return null;
 
-                // Age
-                var ageMatch = Regex.Match(input, @"(\\d+)\\s+(?:year)\\s+old", RegexOptions.IgnoreCase);
+            // Age: matches "10 year old", "10 years old", "20 yo"
+            var ageMatch = Regex.Match(input, @"(\d+)\s*(?:years?\s*old|yo)", RegexOptions.IgnoreCase);
             if (ageMatch.Success)
-                entities["Age"] = breedMatch.Groups[1].Value;
-            else
-                return null;
+                entities["Age"] = ageMatch.Groups[1].Value;
 
-            return entities;
+            // Breed: look for "is a/an <breed>", "breed is <breed>", or "dog is a <breed>"
+            var breedMatch = Regex.Match(input, @"(?:breed\s+is|is\s+a|is\s+an|dog\s+is\s+a|dog\s+is\s+an)\s+([a-zæøå\s]+)", RegexOptions.IgnoreCase);
+            if (breedMatch.Success)
+                entities["Breed"] = breedMatch.Groups[1].Value.Trim();
+
+            return entities.Count > 1 ? entities : null;
         }
+
     }
 }

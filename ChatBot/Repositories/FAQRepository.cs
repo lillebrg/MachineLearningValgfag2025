@@ -11,15 +11,10 @@ namespace ChatBot.Repositories
 
             if (step == "Start")
             {
-                state.CurrentStep = "AskBreed";
+                state.CurrentStep = "AskBreedAndAge";
                 Console.WriteLine("GetAnimalInfo started");
             }
-            else if (step == "AskBreed" && state.CollectedEntities.ContainsKey("Breed"))
-            {
-                state.CurrentStep = "AskAge";
-                Console.WriteLine("GetAnimalInfo, breed recieved, asking for age.");
-            }
-            else if (step == "AskAge" && state.CollectedEntities.ContainsKey("Age"))
+            else if (step == "AskAge" && state.CollectedEntities.ContainsKey("Breed") && state.CollectedEntities.ContainsKey("Age"))
             {
                 state.CurrentStep = "Confirm";
                 Console.WriteLine("GetAnimalInfo received");

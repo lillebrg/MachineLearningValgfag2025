@@ -24,10 +24,9 @@ namespace NLG
 
             return state.CurrentIntent switch
             {
-                "getAnimal" => step switch
+                "GetAnimal" => step switch
                 {
-                    "AskBreed" => $"First i need to know what kind of breed your dog is?",
-                    "AskAge" => $" And how old is your {breed}",
+                    "AskBreedAndAge" => $"First i need to know what kind of breed your dog is and how old.",
                     "Confirm" => $"So you have a {age} year old {breed}, What is your problem?",
                     _ => GenerateDefault()
                 },
